@@ -1,0 +1,14 @@
+fastapi==0.95.2
+uvicorn[standard]==0.22.0
+SQLAlchemy==2.0.21
+psycopg2-binary==2.9.10
+pydantic==1.10.12
+python-jose==3.3.0
+passlib==1.7.4
+alembic==1.11.1
+celery[redis]==5.3.1
+redis>=4.5,<5
+pydantic[email]==1.10.12
+python-multipart==0.0.6
+aiofiles==23.1.0
+

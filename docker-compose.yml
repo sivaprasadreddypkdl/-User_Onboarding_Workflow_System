@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - app-net
+
+  redis:
+    image: redis:7
+    networks:
+      - app-net
+
+  backend:
+    build: ./backend
+    env_file: .env
+    depends_on:
+      - db
+      - redis
+    ports:
+      - '8000:8000'
+    networks:
+      - app-net
+
+  worker:
+    build: ./backend
+    env_file: .env
+    command: celery -A app.tasks.worker worker --loglevel=info
+    depends_on:
+      - redis
+      - db
+    networks:
+      - app-net
+
+  frontend:
+    build: ./frontend
+    env_file: .env
+    ports:
+      - '3000:3000'
+    networks:
+      - app-net
+
+volumes:
+  db-data:
+
+networks:
+  app-net:
+    driver: bridge
